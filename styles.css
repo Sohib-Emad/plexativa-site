@@ -193,6 +193,26 @@ nav {
 }
 .lang:hover { border-color: #777; }
 
+/* Sound toggle */
+.snd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  flex: none;
+  padding: 0;
+  background: none;
+  border: 1px solid #333;
+  border-radius: 999px;
+  color: var(--fg);
+  cursor: pointer;
+  transition: border-color .2s ease, color .2s ease;
+}
+.snd:hover { border-color: #777; }
+.snd .ico { width: 18px; height: 18px; }
+.snd[aria-pressed="false"] { color: #6a6a72; }
+
 /* Mobile menu button */
 .burger {
   display: none;
@@ -255,12 +275,122 @@ nav {
   scroll-margin-top: 88px;
 }
 
-.herologo {
-  display: block;
-  margin: 0 auto;
-  width: min(760px, 100%);
-  height: auto;
+.hero-bloom {
+  position: absolute;
+  inset-inline: 0;
+  top: -22%;
+  height: 100%;
+  pointer-events: none;
+  background:
+    radial-gradient(36% 44% at 50% 40%, rgba(122, 176, 255, .17), transparent 70%),
+    radial-gradient(26% 30% at 20% 26%, rgba(160, 205, 255, .11), transparent 72%),
+    radial-gradient(26% 30% at 80% 30%, rgba(120, 165, 255, .11), transparent 72%);
+  opacity: 0;
+  animation: bloom-in 3.8s ease-out .1s both;
 }
+.hero .w { position: relative; }
+
+.logo-wrap {
+  position: relative;
+  width: min(760px, 100%);
+  margin: 0 auto;
+}
+.logo-wrap .herologo { display: block; width: 100%; height: auto; }
+
+/* Masked light layers: the inner light and the sweep only touch the logo shape.
+   The halo uses a pre-blurred alpha asset so it can spill past the edges. */
+.logo-glow,
+.logo-lit,
+.logo-shine {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+.logo-lit,
+.logo-shine {
+  -webkit-mask-image: url("assets/logo-mask.webp");
+  mask-image: url("assets/logo-mask.webp");
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+
+.logo-glow {
+  background: url("assets/logo-glow.webp") center / 100% 100% no-repeat;
+  opacity: 0;
+  animation: glow-in 3.2s ease-out .2s both, glow-breathe 9s ease-in-out 3.4s infinite;
+}
+
+.logo-lit {
+  background: radial-gradient(64% 88% at 50% 30%,
+    rgba(226, 240, 255, .95),
+    rgba(150, 196, 255, .42) 56%,
+    rgba(90, 140, 230, .12) 82%);
+  opacity: 0;
+  animation: lit-in 2.6s cubic-bezier(.24, .7, .2, 1) .18s both,
+             lit-breathe 9s ease-in-out 3s infinite;
+}
+
+.logo-shine {
+  overflow: hidden;
+  opacity: 0;
+  animation: shine-fade 2.1s linear .38s 1 both;
+}
+.logo-shine i {
+  position: absolute;
+  top: -12%;
+  bottom: -12%;
+  left: 0;
+  width: 42%;
+  background: linear-gradient(90deg,
+    transparent,
+    rgba(255, 255, 255, .28) 32%,
+    #fff 50%,
+    rgba(196, 228, 255, .4) 68%,
+    transparent);
+  transform: translateX(-170%) skewX(-20deg);
+  animation: shine-sweep 1.55s cubic-bezier(.42, .12, .2, 1) .38s 1 both;
+}
+
+@keyframes bloom-in {
+  0% { opacity: 0; }
+  22% { opacity: 1; }
+  100% { opacity: .55; }
+}
+@keyframes glow-in {
+  0% { opacity: 0; }
+  30% { opacity: .8; }
+  100% { opacity: .34; }
+}
+@keyframes glow-breathe {
+  0%, 100% { opacity: .34; }
+  50% { opacity: .55; }
+}
+@keyframes lit-in {
+  0% { opacity: 0; }
+  30% { opacity: .92; }
+  100% { opacity: .25; }
+}
+@keyframes lit-breathe {
+  0%, 100% { opacity: .25; }
+  50% { opacity: .46; }
+}
+@keyframes shine-fade {
+  0%, 100% { opacity: 0; }
+  12%, 82% { opacity: 1; }
+}
+@keyframes shine-sweep {
+  0% { transform: translateX(-170%) skewX(-20deg); }
+  100% { transform: translateX(400%) skewX(-20deg); }
+}
+
+.no-glow .hero-bloom,
+.no-glow .logo-glow,
+.no-glow .logo-lit,
+.no-glow .logo-shine,
+.no-glow .logo-shine i { animation: none !important; }
 
 .eyebrow {
   font-size: 12px;
@@ -757,4 +887,12 @@ html[dir="rtl"] .eyebrow { letter-spacing: .12em; }
     scroll-behavior: auto !important;
   }
   .ws-logo { animation: none; }
+  .hero-bloom,
+  .logo-glow,
+  .logo-lit { animation: none; }
+  .hero-bloom { opacity: .5; }
+  .logo-glow { opacity: .45; }
+  .logo-lit { opacity: .22; }
+  .logo-shine,
+  .logo-shine i { animation: none; opacity: 0; }
 }
