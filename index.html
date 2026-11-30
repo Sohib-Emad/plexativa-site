@@ -381,6 +381,7 @@
         description: "Plexativa is a software studio building websites, mobile apps and custom systems — designed and engineered end to end by one focused team.",
         short: "Websites, mobile apps and custom systems, designed and engineered end to end by one focused team.",
         locale: "en_US",
+        greeting: "Hello Plexativa,",
         wa: "Hello Plexativa, I would like to discuss a project.",
         waSent: "Opening WhatsApp…",
         mailSent: "Opening your email app…",
@@ -396,6 +397,7 @@
         description: "بليكساتيفا استوديو برمجيات بيبني مواقع وتطبيقات موبايل وأنظمة مخصصة — تصميم وتنفيذ من الأول للآخر على إيد فريق واحد.",
         short: "مواقع وتطبيقات موبايل وأنظمة مخصصة، من التصميم للتنفيذ بالكامل على إيد فريق واحد متخصص.",
         locale: "ar_AR",
+        greeting: "أهلا بليكساتيفا،",
         wa: "أهلا بليكساتيفا، عايز أتكلم معاكم بخصوص مشروع.",
         waSent: "بنفتح واتساب…",
         mailSent: "بنفتح تطبيق الإيميل…",
@@ -515,7 +517,7 @@
       var channel = e.submitter ? e.submitter.value : "whatsapp";
 
       var lines = [
-        m.wa.split(":")[0] + ":",
+        m.greeting,
         m.labels.name + ": " + name
       ];
       if (email) lines.push(m.labels.email + ": " + email);
@@ -546,7 +548,7 @@
       : params.get("lang") === "ar" || location.hash === "#ar" ? "ar"
       : "en";
 
-    apply(initial, { updateUrl: false });
+    apply(initial);
 
     // Remove the legacy #ar hash so it does not break anchor links
     if (location.hash === "#ar") {
