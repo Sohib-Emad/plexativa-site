@@ -43,3 +43,17 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 @media(max-width:860px){nav ul{display:none}.g3,.why{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.hero{padding:60px 0 80px}section{padding:70px 0}.why{gap:36px}}
 @media(max-width:480px){.steps{grid-template-columns:1fr}}
 footer a:hover,.contact a:hover{color:#fff}.contact p a{color:var(--mut)}
+
+.lang{background:none;border:1px solid #333;color:var(--fg);border-radius:999px;padding:10px 18px;font:600 14px inherit;font-family:inherit;cursor:pointer;margin-inline-start:auto;margin-inline-end:14px}
+.lang:hover{border-color:#777}
+nav .w{gap:12px}
+nav ul{margin-inline:auto}
+nav ul + .lang{margin-inline-start:0}
+html[dir=rtl] body{font-family:"Noto Sans Arabic","Cairo","Segoe UI",Tahoma,Arial,sans-serif}
+html[dir=rtl] .k,html[dir=rtl] .eyebrow,html[dir=rtl] .brand,html[dir=rtl] .card .n{letter-spacing:0}
+html[dir=rtl] h1,html[dir=rtl] h2{letter-spacing:0;line-height:1.25}
+html[dir=rtl] .why li{padding-left:0;padding-right:30px}
+html[dir=rtl] .why li:before{left:auto;right:0}
+html[dir=rtl] .step{padding:32px 0 0 28px}
+@media(max-width:860px){.lang{padding:9px 14px;margin-inline-end:8px}}
+@media(max-width:480px){.brand{letter-spacing:.15em;font-size:11px}.brand img{height:28px;width:28px}nav .btn{padding:11px 16px;font-size:13px}}
