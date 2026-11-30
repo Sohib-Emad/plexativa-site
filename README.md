@@ -8,7 +8,7 @@ Landing page for Plexativa, a software studio. Static HTML and CSS, no build ste
 
 Preview locally: open `index.html`, or run `python3 -m http.server`.
 Instagram: https://www.instagram.com/plexativa/
-Facebook: https://www.facebook.com/profile.php?id=61596779024413
+Facebook: https://www.facebook.com/share/18qFS2CMKS/
 TikTok: https://www.tiktok.com/@plexativa8
 LinkedIn: https://www.linkedin.com/in/plexativa-tech-969282453/
 Contact: plexativa@gmail.com
