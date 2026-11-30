@@ -4,7 +4,7 @@ Landing page for Plexativa, a software studio. Static HTML and CSS, no build ste
 
 - `index.html` page content
 - `styles.css` styling (black and silver, matches the logo)
-- `logo-mark.jpg` logo mark
+- logo mark is embedded in `index.html` (base64). Binary upload to GitHub was not possible, so move it to `assets/` when convenient.
 
 Preview locally: open `index.html`, or run `python3 -m http.server`.
 Instagram: https://www.instagram.com/plexativa/
