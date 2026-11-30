@@ -278,27 +278,46 @@ nav {
 .hero-bloom {
   position: absolute;
   inset-inline: 0;
-  top: -22%;
-  height: 100%;
+  top: -26%;
+  height: 108%;
   pointer-events: none;
   background:
-    radial-gradient(36% 44% at 50% 40%, rgba(122, 176, 255, .17), transparent 70%),
-    radial-gradient(26% 30% at 20% 26%, rgba(160, 205, 255, .11), transparent 72%),
-    radial-gradient(26% 30% at 80% 30%, rgba(120, 165, 255, .11), transparent 72%);
+    radial-gradient(26% 34% at 50% 34%, rgba(200, 226, 255, .30), transparent 66%),
+    radial-gradient(46% 56% at 50% 40%, rgba(116, 172, 255, .22), transparent 72%),
+    radial-gradient(28% 32% at 16% 30%, rgba(150, 200, 255, .18), transparent 74%),
+    radial-gradient(28% 32% at 84% 32%, rgba(128, 170, 255, .17), transparent 74%);
   opacity: 0;
-  animation: bloom-in 3.8s ease-out .1s both;
+  animation: bloom-in 4.2s ease-out .06s both;
 }
+
+/* One soft flash over the whole hero when the page opens. */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset-inline: -12%;
+  top: -34%;
+  height: 112%;
+  pointer-events: none;
+  background: radial-gradient(46% 46% at 50% 38%,
+    rgba(255, 255, 255, .20),
+    rgba(168, 206, 255, .10) 46%,
+    transparent 72%);
+  opacity: 0;
+  animation: hero-wash 3.6s ease-out .12s both;
+}
+
 .hero .w { position: relative; }
 
 .logo-wrap {
   position: relative;
   width: min(760px, 100%);
   margin: 0 auto;
+  animation: logo-pop 1.5s cubic-bezier(.2, .85, .25, 1) .32s both;
 }
 .logo-wrap .herologo { display: block; width: 100%; height: auto; }
 
-/* Masked light layers: the inner light and the sweep only touch the logo shape.
-   The halo uses a pre-blurred alpha asset so it can spill past the edges. */
+/* Light layers. The halo uses a pre-blurred alpha asset so it spills past the
+   logo; the inner light and the sweeps are masked to the logo silhouette. */
 .logo-glow,
 .logo-lit,
 .logo-shine {
@@ -320,76 +339,99 @@ nav {
 .logo-glow {
   background: url("assets/logo-glow.webp") center / 100% 100% no-repeat;
   opacity: 0;
-  animation: glow-in 3.2s ease-out .2s both, glow-breathe 9s ease-in-out 3.4s infinite;
+  animation: glow-in 3.4s ease-out .18s both, glow-breathe 7.5s ease-in-out 3.6s infinite;
 }
 
+/* Inner glass light: a corner sheen plus a cool core. */
 .logo-lit {
-  background: radial-gradient(64% 88% at 50% 30%,
-    rgba(226, 240, 255, .95),
-    rgba(150, 196, 255, .42) 56%,
-    rgba(90, 140, 230, .12) 82%);
+  background:
+    linear-gradient(142deg,
+      rgba(255, 255, 255, .60) 0%,
+      rgba(255, 255, 255, .14) 24%,
+      transparent 46%),
+    radial-gradient(70% 92% at 48% 26%,
+      rgba(232, 244, 255, .95),
+      rgba(150, 198, 255, .46) 55%,
+      rgba(78, 128, 220, .12) 84%);
   opacity: 0;
-  animation: lit-in 2.6s cubic-bezier(.24, .7, .2, 1) .18s both,
-             lit-breathe 9s ease-in-out 3s infinite;
+  animation: lit-in 2.8s cubic-bezier(.24, .7, .2, 1) .16s both,
+             lit-breathe 8s ease-in-out 3s infinite;
 }
 
+/* Two specular sweeps: a strong one on entry, a soft echo a moment later. */
 .logo-shine {
   overflow: hidden;
-  opacity: 0;
-  animation: shine-fade 2.1s linear .38s 1 both;
 }
 .logo-shine i {
   position: absolute;
-  top: -12%;
-  bottom: -12%;
+  top: -16%;
+  bottom: -16%;
   left: 0;
-  width: 42%;
+  width: 55%;
   background: linear-gradient(90deg,
     transparent,
-    rgba(255, 255, 255, .28) 32%,
-    #fff 50%,
-    rgba(196, 228, 255, .4) 68%,
+    rgba(140, 205, 255, .32) 26%,
+    #fff 46%,
+    #fff 54%,
+    rgba(255, 176, 255, .30) 74%,
     transparent);
-  transform: translateX(-170%) skewX(-20deg);
-  animation: shine-sweep 1.55s cubic-bezier(.42, .12, .2, 1) .38s 1 both;
+  transform: translateX(-190%) skewX(-22deg);
+  animation: shine-sweep 1.35s cubic-bezier(.5, .05, .2, 1) .40s 1 both;
+}
+.logo-shine i + i {
+  width: 46%;
+  background: linear-gradient(90deg,
+    transparent,
+    rgba(185, 222, 255, .26) 34%,
+    rgba(255, 255, 255, .92) 50%,
+    transparent 68%);
+  animation: shine-sweep 1.7s cubic-bezier(.5, .05, .2, 1) 1.95s 1 both;
 }
 
 @keyframes bloom-in {
+  0% { opacity: 0; transform: scale(.94); }
+  18% { opacity: 1; }
+  100% { opacity: .64; transform: scale(1); }
+}
+@keyframes hero-wash {
   0% { opacity: 0; }
-  22% { opacity: 1; }
-  100% { opacity: .55; }
+  14% { opacity: 1; }
+  52% { opacity: .4; }
+  100% { opacity: 0; }
+}
+@keyframes logo-pop {
+  0%, 100% { transform: scale(1); }
+  26% { transform: scale(1.024); }
+  62% { transform: scale(.999); }
 }
 @keyframes glow-in {
   0% { opacity: 0; }
-  30% { opacity: .8; }
-  100% { opacity: .42; }
+  26% { opacity: .95; }
+  100% { opacity: .46; }
 }
 @keyframes glow-breathe {
-  0%, 100% { opacity: .42; }
-  50% { opacity: .62; }
+  0%, 100% { opacity: .46; }
+  50% { opacity: .68; }
 }
 @keyframes lit-in {
   0% { opacity: 0; }
-  30% { opacity: .92; }
-  100% { opacity: .25; }
+  24% { opacity: 1; }
+  100% { opacity: .34; }
 }
 @keyframes lit-breathe {
-  0%, 100% { opacity: .25; }
-  50% { opacity: .46; }
-}
-@keyframes shine-fade {
-  0%, 100% { opacity: 0; }
-  12%, 82% { opacity: 1; }
+  0%, 100% { opacity: .34; }
+  50% { opacity: .52; }
 }
 @keyframes shine-sweep {
-  0% { transform: translateX(-170%) skewX(-20deg); }
-  100% { transform: translateX(400%) skewX(-20deg); }
+  0% { transform: translateX(-190%) skewX(-22deg); }
+  100% { transform: translateX(420%) skewX(-22deg); }
 }
 
 .no-glow .hero-bloom,
+.no-glow .hero::after,
+.no-glow .logo-wrap,
 .no-glow .logo-glow,
 .no-glow .logo-lit,
-.no-glow .logo-shine,
 .no-glow .logo-shine i { animation: none !important; }
 
 .eyebrow {
