@@ -309,8 +309,8 @@ nav {
 }
 .logo-lit,
 .logo-shine {
-  -webkit-mask-image: url("assets/logo-mask.webp");
-  mask-image: url("assets/logo-mask.webp");
+  -webkit-mask-image: url("assets/logo-mask.png");
+  mask-image: url("assets/logo-mask.png");
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
   -webkit-mask-size: 100% 100%;
@@ -362,11 +362,11 @@ nav {
 @keyframes glow-in {
   0% { opacity: 0; }
   30% { opacity: .8; }
-  100% { opacity: .34; }
+  100% { opacity: .42; }
 }
 @keyframes glow-breathe {
-  0%, 100% { opacity: .34; }
-  50% { opacity: .55; }
+  0%, 100% { opacity: .42; }
+  50% { opacity: .62; }
 }
 @keyframes lit-in {
   0% { opacity: 0; }
@@ -891,7 +891,7 @@ html[dir="rtl"] .eyebrow { letter-spacing: .12em; }
   .logo-glow,
   .logo-lit { animation: none; }
   .hero-bloom { opacity: .5; }
-  .logo-glow { opacity: .45; }
+  .logo-glow { opacity: .42; }
   .logo-lit { opacity: .22; }
   .logo-shine,
   .logo-shine i { animation: none; opacity: 0; }

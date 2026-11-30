@@ -33,6 +33,7 @@ If the domain ever changes, update it in:
 ## Notes
 
 - **Language** — the toggle switches every `data-en` / `data-ar` element, updates `<html lang/dir>`, title, meta description, Open Graph/Twitter tags and the shareable URL (`?lang=ar`). The preference is stored in `localStorage`.
+- **Entry effect** — the hero logo lights up like glass: a masked halo, an inner glow and a one-off light sweep (`logo-mask.png`, `logo-glow.webp`). The chime is synthesised with the Web Audio API, so there is no audio file to download. Browsers block audio until the visitor interacts, so the chime plays on the first tap / key press / scroll and the sweep replays with it. The speaker button in the nav mutes it (`plx-sound` in `localStorage`), and both effects respect `prefers-reduced-motion`.
 - **Contact form** — no backend: it opens WhatsApp or the visitor's email app with a prefilled message, so nothing is stored on the site.
 - **Selected work** — the section is intentionally a "coming soon" placeholder until real case studies are ready. Replace `.work-soon` in `index.html` with project cards when available.
 - **Images** — if you replace a photo, export it at the same aspect ratio and regenerate the `srcset` sizes used in `index.html` (hero: 760/1140/1536 widths, team: 400/560 widths).
