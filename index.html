@@ -625,15 +625,15 @@
         var t = actx.currentTime + 0.05;
 
         var comp = actx.createDynamicsCompressor();
-        comp.threshold.value = -14;
+        comp.threshold.value = -8;
         comp.knee.value = 12;
-        comp.ratio.value = 3;
+        comp.ratio.value = 4;
         comp.attack.value = 0.004;
         comp.release.value = 0.3;
         comp.connect(actx.destination);
 
         var master = actx.createGain();
-        master.gain.value = 0.9;
+        master.gain.value = 2.2;
         master.connect(comp);
 
         var wet = actx.createGain();
@@ -726,6 +726,16 @@
         greeted = true;
         renderSound();
         if (!soundOn) return;
+        chime();
+        replayGlow();
+      });
+    }
+
+    // Clicking the hero logo replays the light + chime (a small easter egg).
+    var heroLogo = d.querySelector(".logo-wrap");
+    if (heroLogo) {
+      heroLogo.style.cursor = "pointer";
+      heroLogo.addEventListener("click", function () {
         chime();
         replayGlow();
       });
