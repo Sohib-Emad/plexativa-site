@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
   <meta charset="utf-8">
@@ -67,7 +67,7 @@
 <body>
   <a class="skip" href="#main"><span data-en="Skip to content" data-ar="تخطَّ إلى المحتوى">Skip to content</span></a>
 
-  <nav id="nav">
+  <nav id="nav" aria-label="Main">
     <div class="w nav-inner">
       <a class="brand" href="#top" aria-label="Plexativa — home">
         <img src="assets/logo.webp" alt="" width="34" height="34" fetchpriority="high" decoding="async">
@@ -83,7 +83,7 @@
       </ul>
 
       <div class="nav-actions">
-        <button class="lang" id="lang" type="button" aria-label="Switch to Arabic">العربية</button>
+        <button class="lang" id="lang" type="button" aria-label="العربية — switch to Arabic">العربية</button>
         <a class="btn nav-cta" href="#contact"><span data-en="Start a project" data-ar="ابدأ مشروعك">Start a project</span></a>
         <button class="burger" id="burger" type="button" aria-controls="mobile-menu" aria-expanded="false" aria-label="Open menu">
           <span></span><span></span><span></span>
@@ -350,7 +350,6 @@
         <a href="https://www.linkedin.com/in/plexativa-tech-969282453/" target="_blank" rel="noopener">LinkedIn</a>
       </nav>
     </div>
-  </footer>
 
   <a class="wa" id="wa" href="https://wa.me/201553238761" target="_blank" rel="noopener">
     <svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true">
@@ -358,6 +357,7 @@
     </svg>
     <span data-en="WhatsApp us" data-ar="كلمنا واتساب">WhatsApp us</span>
   </a>
+  </footer>
 
   <script>
   (function () {
@@ -390,7 +390,8 @@
         types: { website: "Website", mobile: "Mobile app", system: "Custom system", other: "Something else" },
         menuOpen: "Open menu",
         menuClose: "Close menu",
-        switchTo: "Switch to Arabic"
+        switchTo: "العربية — switch to Arabic",
+        waLabel: "WhatsApp us — chat with Plexativa"
       },
       ar: {
         title: "بليكساتيفا | استوديو برمجيات",
@@ -406,7 +407,8 @@
         types: { website: "موقع", mobile: "تطبيق موبايل", system: "نظام مخصص", other: "حاجة تانية" },
         menuOpen: "فتح القائمة",
         menuClose: "إغلاق القائمة",
-        switchTo: "التبديل إلى الإنجليزية"
+        switchTo: "English — التبديل إلى الإنجليزية",
+        waLabel: "كلمنا واتساب — تواصل مع بليكساتيفا"
       }
     };
 
@@ -459,7 +461,7 @@
       setMeta("#tw-description", m.short);
 
       wa.href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(m.wa);
-      wa.setAttribute("aria-label", current === "ar" ? "كلمنا على واتساب" : "Chat with us on WhatsApp");
+      wa.setAttribute("aria-label", m.waLabel);
 
       burger.setAttribute("aria-label", burger.getAttribute("aria-expanded") === "true" ? m.menuClose : m.menuOpen);
       status.textContent = "";
