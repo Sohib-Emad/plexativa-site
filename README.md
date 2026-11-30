@@ -10,4 +10,5 @@ Preview locally: open `index.html`, or run `python3 -m http.server`.
 Instagram: https://www.instagram.com/plexativa/
 Facebook: https://www.facebook.com/profile.php?id=61596779024413
 TikTok: https://www.tiktok.com/@plexativa8
+LinkedIn: https://www.linkedin.com/in/plexativa-tech-969282453/
 Contact: plexativa@gmail.com
