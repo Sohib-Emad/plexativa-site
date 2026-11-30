@@ -193,26 +193,6 @@ nav {
 }
 .lang:hover { border-color: #777; }
 
-/* Sound toggle */
-.snd {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 38px;
-  height: 38px;
-  flex: none;
-  padding: 0;
-  background: none;
-  border: 1px solid #333;
-  border-radius: 999px;
-  color: var(--fg);
-  cursor: pointer;
-  transition: border-color .2s ease, color .2s ease;
-}
-.snd:hover { border-color: #777; }
-.snd .ico { width: 18px; height: 18px; }
-.snd[aria-pressed="false"] { color: #6a6a72; }
-
 /* Mobile menu button */
 .burger {
   display: none;

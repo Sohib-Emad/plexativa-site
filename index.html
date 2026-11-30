@@ -78,12 +78,6 @@
     <symbol id="ic-linkedin" viewBox="0 0 24 24">
       <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/>
     </symbol>
-    <symbol id="ic-sound-on" viewBox="0 0 24 24">
-      <path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05A4.5 4.5 0 0 0 16.5 12zM14 3.23v2.06a7 7 0 0 1 0 13.42v2.06a9 9 0 0 0 0-17.54z"/>
-    </symbol>
-    <symbol id="ic-sound-off" viewBox="0 0 24 24">
-      <path d="M16.5 12A4.5 4.5 0 0 0 14 7.97v2.21l2.45 2.45c.03-.2.05-.41.05-.63zM19 12c0 .94-.2 1.82-.54 2.64l1.51 1.51A8.8 8.8 0 0 0 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3 3 4.27 7.73 9H3v6h4l5 4v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06a8.99 8.99 0 0 0 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4 9.91 6.09 12 8.18V4z"/>
-    </symbol>
   </svg>
 
   <a class="skip" href="#main"><span data-en="Skip to content" data-ar="تخطَّ إلى المحتوى">Skip to content</span></a>
@@ -104,9 +98,6 @@
       </ul>
 
       <div class="nav-actions">
-        <button class="snd" id="snd" type="button" aria-pressed="true" aria-label="Sound on — mute">
-          <svg class="ico" aria-hidden="true" focusable="false"><use id="snd-icon" href="#ic-sound-on"></use></svg>
-        </button>
         <button class="lang" id="lang" type="button" aria-label="العربية — switch to Arabic">العربية</button>
         <a class="btn nav-cta" href="#contact"><span data-en="Start a project" data-ar="ابدأ مشروعك">Start a project</span></a>
         <button class="burger" id="burger" type="button" aria-controls="mobile-menu" aria-expanded="false" aria-label="Open menu">
@@ -421,9 +412,7 @@
         menuOpen: "Open menu",
         menuClose: "Close menu",
         switchTo: "العربية — switch to Arabic",
-        waLabel: "WhatsApp us — chat with Plexativa",
-        soundOn: "Sound on — mute",
-        soundOff: "Sound off — unmute"
+        waLabel: "WhatsApp us — chat with Plexativa"
       },
       ar: {
         title: "بليكساتيفا | استوديو برمجيات",
@@ -440,9 +429,7 @@
         menuOpen: "فتح القائمة",
         menuClose: "إغلاق القائمة",
         switchTo: "English — التبديل إلى الإنجليزية",
-        waLabel: "كلمنا واتساب — تواصل مع بليكساتيفا",
-        soundOn: "الصوت شغّال — اكتم الصوت",
-        soundOff: "الصوت مكتوم — شغّل الصوت"
+        waLabel: "كلمنا واتساب — تواصل مع بليكساتيفا"
       }
     };
 
@@ -498,7 +485,6 @@
       wa.setAttribute("aria-label", m.waLabel);
 
       burger.setAttribute("aria-label", burger.getAttribute("aria-expanded") === "true" ? m.menuClose : m.menuOpen);
-      renderSound();
       status.textContent = "";
 
       try { localStorage.setItem("plx-lang", current); } catch (e) {}
@@ -573,133 +559,7 @@
       }
     });
 
-    // Sound + glass light-up
-    // The chime is synthesised with the Web Audio API (no audio file to load).
-    // Browsers only allow audio after a user gesture, so we try on load and
-    // fall back to the first tap / key press / scroll.
-    var SOUND_KEY = "plx-sound";
-    var soundOn = true;
-    try { if (localStorage.getItem(SOUND_KEY) === "off") soundOn = false; } catch (e) {}
-
-    var sndBtn = d.getElementById("snd");
-    var sndIcon = d.getElementById("snd-icon");
-    var AudioCtx = window.AudioContext || window.webkitAudioContext;
-    var actx = null;
-    var revNode = null;
-
-    function renderSound() {
-      if (!sndBtn) return;
-      var m = meta();
-      sndBtn.setAttribute("aria-pressed", soundOn ? "true" : "false");
-      sndBtn.setAttribute("aria-label", soundOn ? m.soundOn : m.soundOff);
-      if (sndIcon) sndIcon.setAttribute("href", soundOn ? "#ic-sound-on" : "#ic-sound-off");
-    }
-
-    // Small stereo impulse response so the bell has an airy tail.
-    function makeReverb(ctx) {
-      var rate = ctx.sampleRate;
-      var len = Math.floor(rate * 2.2);
-      var ir = ctx.createBuffer(2, len, rate);
-      for (var ch = 0; ch < 2; ch++) {
-        var data = ir.getChannelData(ch);
-        for (var i = 0; i < len; i++) {
-          var x = i / len;
-          var fade = i < rate * 0.006 ? i / (rate * 0.006) : 1;
-          data[i] = (Math.random() * 2 - 1) * Math.pow(1 - x, 3.4) * fade;
-        }
-      }
-      var conv = ctx.createConvolver();
-      conv.buffer = ir;
-      return conv;
-    }
-
-    function chime() {
-      if (!soundOn || !AudioCtx) return;
-      try {
-        if (!actx) {
-          actx = new AudioCtx();
-          revNode = makeReverb(actx);
-        }
-        if (actx.state === "suspended") actx.resume();
-
-        var t = actx.currentTime + 0.05;
-
-        var comp = actx.createDynamicsCompressor();
-        comp.threshold.value = -8;
-        comp.knee.value = 12;
-        comp.ratio.value = 4;
-        comp.attack.value = 0.004;
-        comp.release.value = 0.3;
-        comp.connect(actx.destination);
-
-        var master = actx.createGain();
-        master.gain.value = 2.2;
-        master.connect(comp);
-
-        var wet = actx.createGain();
-        wet.gain.value = 0.5;
-        wet.connect(revNode);
-        revNode.connect(master);
-
-        var bus = actx.createGain();
-        bus.gain.setValueAtTime(0.0001, t);
-        bus.gain.exponentialRampToValueAtTime(0.24, t + 0.014);
-        bus.connect(master);
-        bus.connect(wet);
-
-        // Glass partials: inharmonic stack, detuned pairs for width.
-        [
-          [523.25, 0.000, 0.34, 2.8, -0.25],
-          [1046.50, 0.004, 0.95, 3.1, 0.05],
-          [1567.98, 0.012, 0.62, 2.5, -0.18],
-          [2093.00, 0.020, 0.50, 2.1, 0.22],
-          [2637.02, 0.030, 0.30, 1.7, -0.30],
-          [3520.00, 0.040, 0.19, 1.3, 0.30],
-          [5274.04, 0.050, 0.10, 0.9, 0.12]
-        ].forEach(function (v) {
-          [-1, 1].forEach(function (side) {
-            var osc = actx.createOscillator();
-            var g = actx.createGain();
-            var start = t + v[1] + (side > 0 ? 0.005 : 0);
-            osc.type = "sine";
-            osc.frequency.value = v[0] * (1 + side * 0.0008);
-            g.gain.setValueAtTime(0.0001, start);
-            g.gain.exponentialRampToValueAtTime(v[2] * (side > 0 ? 0.5 : 0.42), start + 0.01);
-            g.gain.exponentialRampToValueAtTime(0.0001, start + v[3]);
-            osc.connect(g);
-            if (actx.createStereoPanner) {
-              var pan = actx.createStereoPanner();
-              pan.pan.value = v[4] * side;
-              g.connect(pan);
-              pan.connect(bus);
-            } else {
-              g.connect(bus);
-            }
-            osc.start(start);
-            osc.stop(start + v[3] + 0.05);
-          });
-        });
-
-        // Short band-passed tick: the "mallet" hitting the glass.
-        var nLen = Math.floor(actx.sampleRate * 0.07);
-        var nBuf = actx.createBuffer(1, nLen, actx.sampleRate);
-        var nData = nBuf.getChannelData(0);
-        for (var i = 0; i < nLen; i++) nData[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / nLen, 2.2);
-        var strike = actx.createBufferSource();
-        strike.buffer = nBuf;
-        var bp = actx.createBiquadFilter();
-        bp.type = "bandpass";
-        bp.frequency.value = 4200;
-        bp.Q.value = 0.9;
-        var sg = actx.createGain();
-        sg.gain.value = 0.35;
-        strike.connect(bp);
-        bp.connect(sg);
-        sg.connect(bus);
-        strike.start(t);
-      } catch (e) { /* audio is a bonus, never break the page */ }
-    }
-
+    // Glass light-up: replay the intro animation (e.g. from the hero logo).
     function replayGlow() {
       var wrap = d.querySelector(".logo-wrap");
       if (!wrap) return;
@@ -708,44 +568,11 @@
       d.body.classList.remove("no-glow");
     }
 
-    var greeted = false;
-    function greet(e) {
-      if (greeted) return;
-      greeted = true;
-      // The toggle plays its own preview, so don't double up on that first click.
-      if (e && e.target && e.target.closest && e.target.closest("#snd")) return;
-      if (!soundOn) return;
-      chime();
-      replayGlow();
-    }
-
-    if (sndBtn) {
-      sndBtn.addEventListener("click", function () {
-        soundOn = !soundOn;
-        try { localStorage.setItem(SOUND_KEY, soundOn ? "on" : "off"); } catch (e) {}
-        greeted = true;
-        renderSound();
-        if (!soundOn) return;
-        chime();
-        replayGlow();
-      });
-    }
-
-    // Clicking the hero logo replays the light + chime (a small easter egg).
     var heroLogo = d.querySelector(".logo-wrap");
     if (heroLogo) {
       heroLogo.style.cursor = "pointer";
-      heroLogo.addEventListener("click", function () {
-        chime();
-        replayGlow();
-      });
+      heroLogo.addEventListener("click", replayGlow);
     }
-
-    // Browsers block audio until the user interacts, so the chime and the
-    // light sweep are replayed on the first tap, key press or scroll.
-    ["pointerdown", "keydown", "touchstart", "wheel"].forEach(function (ev) {
-      d.addEventListener(ev, greet, { passive: true });
-    });
 
     // Footer year
     var year = d.getElementById("year");
