@@ -189,7 +189,7 @@ nav {
     scroll-margin-top: 88px;
 }
 
-.hero-bloom {
+/* .hero-bloom {
     position: absolute;
     inset-inline: 0;
     top: -26%;
@@ -202,7 +202,7 @@ nav {
         radial-gradient(28% 32% at 84% 32%, rgba(128, 170, 255, .17), transparent 74%);
     opacity: 0;
     animation: bloom-in 4.2s ease-out .06s both;
-}
+} */
 
 /* One soft flash over the whole hero when the page opens. */
 .hero::after {
