@@ -460,19 +460,19 @@
         (function () {
             "use strict";
 
-            var WHATSAPP_USER = "plexativa";
-            var EMAIL = "plexativa@gmail.com";
-            var d = document;
-            var h = d.documentElement;
-            var langBtn = d.getElementById("lang");
-            var wa = d.getElementById("wa");
-            var burger = d.getElementById("burger");
-            var menu = d.getElementById("mobile-menu");
-            var form = d.getElementById("contact-form");
-            var status = d.getElementById("form-status");
-            var current = "en";
+            const WHATSAPP_USER = "plexativa";
+            const EMAIL = "plexativa@gmail.com";
+            const d = document;
+            const h = d.documentElement;
+            const langBtn = d.getElementById("lang");
+            const wa = d.getElementById("wa");
+            const burger = d.getElementById("burger");
+            const menu = d.getElementById("mobile-menu");
+            const form = d.getElementById("contact-form");
+            const status = d.getElementById("form-status");
+            let current = "en";
 
-            var TEAM_TREE = [
+            const TEAM_TREE = [
                 {
                     roleEn: "Founder & CEO",
                     roleAr: "المؤسس والرئيس التنفيذي",
@@ -505,7 +505,7 @@
                 }
             ];
 
-            var META = {
+            const META = {
                 en: {
                     title: "Plexativa | Software Studio",
                     description: "Plexativa is a software studio building websites, mobile apps and custom systems — designed and engineered end to end by one focused team.",
@@ -545,37 +545,59 @@
             function meta() { return META[current]; }
 
             function setMeta(selector, value) {
-                var el = d.querySelector(selector);
+                const el = d.querySelector(selector);
                 if (el) el.setAttribute("content", value);
             }
 
             function renderTeam(lang) {
-                var container = d.getElementById("team-container");
+                const container = d.getElementById("team-container");
                 if (!container) return;
-                container.innerHTML = '<div class="team-tree">' + TEAM_TREE.map(function (group, index) {
-                    var role = lang === "ar" ? group.roleAr : group.roleEn;
-                    var members = group.members.map(function (member) {
-                        var name = lang === "ar" ? member.nameAr : member.nameEn;
-                        return '<article class="member">' +
-                            '<img src="' + member.image + '" srcset="' + member.imageSrcSet + '" alt="' + name + '" loading="lazy" decoding="async">' +
-                            '<h3>' +
-                            '<span>' + name + '</span>' +
-                            '<small>' + role + '</small>' +
-                            '</h3>' +
-                            '</article>';
-                    }).join("");
-                    var connector = index < TEAM_TREE.length - 1 ? '<div class="tree-connector" aria-hidden="true"></div>' : '';
-                    return '<section class="tree-level">' +
-                        '<p class="tree-role">' + role + '</p>' +
-                        '<div class="tree-members">' + members + '</div>' +
-                        connector +
-                        '</section>';
-                }).join("") + '</div>';
+
+                const top = TEAM_TREE[0];
+                const bottom = TEAM_TREE[1];
+                const topRole = lang === "ar" ? top.roleAr : top.roleEn;
+                const bottomRole = lang === "ar" ? bottom.roleAr : bottom.roleEn;
+
+                const renderMember = (member, role) => {
+                    const name = lang === "ar" ? member.nameAr : member.nameEn;
+                    return '<article class="member">' +
+                        '<img src="' + member.image + '" srcset="' + member.imageSrcSet + '" alt="' + name + '" loading="lazy" decoding="async">' +
+                        '<h3>' +
+                        '<span>' + name + '</span>' +
+                        '<small>' + role + '</small>' +
+                        '</h3>' +
+                        '</article>';
+                };
+
+                container.innerHTML =
+                    '<div class="team-tree" aria-label="Team structure">' +
+                        '<section class="tree-level">' +
+                            '<p class="tree-role">' + topRole + '</p>' +
+                            '<div class="tree-branch">' +
+                                '<div class="tree-branch-top" aria-hidden="true"></div>' +
+                                '<div class="tree-members tree-members-top">' +
+                                    '<div class="tree-node">' + renderMember(top.members[0], topRole) + '</div>' +
+                                    '<div class="tree-node">' + renderMember(top.members[1], topRole) + '</div>' +
+                                '</div>' +
+                                '<div class="tree-branch-bottom" aria-hidden="true"></div>' +
+                            '</div>' +
+                        '</section>' +
+                        '<div class="tree-trunk" aria-hidden="true"><span></span></div>' +
+                        '<section class="tree-level">' +
+                            '<p class="tree-role">' + bottomRole + '</p>' +
+                            '<div class="tree-members">' +
+                                '<div class="tree-node tree-node-single">' +
+                                    '<span class="tree-stem tree-stem-top" aria-hidden="true"></span>' +
+                                    renderMember(bottom.members[0], bottomRole) +
+                                '</div>' +
+                            '</div>' +
+                        '</section>' +
+                    '</div>';
             }
 
             function syncUrl(lang) {
                 try {
-                    var url = new URL(location.href);
+                    const url = new URL(location.href);
                     if (lang === "ar") url.searchParams.set("lang", "ar");
                     else url.searchParams.delete("lang");
                     history.replaceState(null, "", url.pathname + (url.searchParams.toString() ? "?" + url.searchParams.toString() : "") + url.hash);
@@ -591,7 +613,7 @@
             function apply(lang, opts) {
                 opts = opts || {};
                 current = lang === "ar" ? "ar" : "en";
-                var m = meta();
+                const m = meta();
 
                 h.lang = current;
                 h.dir = current === "ar" ? "rtl" : "ltr";
@@ -632,12 +654,12 @@
 
             // Mobile menu
             burger.addEventListener("click", function () {
-                var open = menu.hidden;
+                const open = menu.hidden;
                 menu.hidden = !open;
                 burger.setAttribute("aria-expanded", open ? "true" : "false");
                 burger.setAttribute("aria-label", open ? meta().menuClose : meta().menuOpen);
                 if (open) {
-                    var first = menu.querySelector("a");
+                    const first = menu.querySelector("a");
                     if (first) first.focus();
                 }
             });
@@ -657,8 +679,8 @@
                 if (!menu.hidden && !e.target.closest("#nav")) closeMenu();
             });
 
-            var mq = window.matchMedia("(min-width: 861px)");
-            var onWide = function (e) { if (e.matches) closeMenu(); };
+            const mq = window.matchMedia("(min-width: 861px)");
+            const onWide = function (e) { if (e.matches) closeMenu(); };
             if (mq.addEventListener) mq.addEventListener("change", onWide);
             else if (mq.addListener) mq.addListener(onWide);
 
@@ -667,14 +689,14 @@
                 e.preventDefault();
                 if (!form.reportValidity()) return;
 
-                var m = meta();
-                var name = form.elements.name.value.trim();
-                var email = form.elements.email.value.trim();
-                var type = m.types[form.elements.type.value] || form.elements.type.value;
-                var message = form.elements.message.value.trim();
-                var channel = e.submitter ? e.submitter.value : "whatsapp";
+                const m = meta();
+                const name = form.elements.name.value.trim();
+                const email = form.elements.email.value.trim();
+                const type = m.types[form.elements.type.value] || form.elements.type.value;
+                const message = form.elements.message.value.trim();
+                const channel = e.submitter ? e.submitter.value : "whatsapp";
 
-                var lines = [
+                const lines = [
                     m.greeting,
                     m.labels.name + ": " + name
                 ];
@@ -683,12 +705,12 @@
                 lines.push(m.labels.message + ": " + message);
 
                 if (channel === "email") {
-                    var subject = encodeURIComponent(m.mailSubject + (name ? " — " + name : ""));
-                    var body = encodeURIComponent(lines.join("\n"));
+                    const subject = encodeURIComponent(m.mailSubject + (name ? " — " + name : ""));
+                    const body = encodeURIComponent(lines.join("\n"));
                     status.textContent = m.mailSent;
                     location.href = "mailto:" + EMAIL + "?subject=" + subject + "&body=" + body;
                 } else {
-                    var text = encodeURIComponent(lines.join("\n"));
+                    const text = encodeURIComponent(lines.join("\n"));
                     status.textContent = m.waSent;
                     window.open("https://wa.me/" + WHATSAPP_USER + "?text=" + text, "_blank", "noopener");
                 }
@@ -696,28 +718,28 @@
 
             // Glass light-up: replay the intro animation (e.g. from the hero logo).
             function replayGlow() {
-                var wrap = d.querySelector(".logo-wrap");
+                const wrap = d.querySelector(".logo-wrap");
                 if (!wrap) return;
                 d.body.classList.add("no-glow");
                 void wrap.offsetWidth;
                 d.body.classList.remove("no-glow");
             }
 
-            var heroLogo = d.querySelector(".logo-wrap");
+            const heroLogo = d.querySelector(".logo-wrap");
             if (heroLogo) {
                 heroLogo.style.cursor = "pointer";
                 heroLogo.addEventListener("click", replayGlow);
             }
 
             // Footer year
-            var year = d.getElementById("year");
+            const year = d.getElementById("year");
             if (year) year.textContent = String(new Date().getFullYear());
 
             // Initial language: stored choice → URL → legacy #ar
-            var stored = null;
+            let stored = null;
             try { stored = localStorage.getItem("plx-lang"); } catch (e) { }
-            var params = new URLSearchParams(location.search);
-            var initial = stored === "ar" || stored === "en" ? stored
+            const params = new URLSearchParams(location.search);
+            const initial = stored === "ar" || stored === "en" ? stored
                 : params.get("lang") === "ar" || location.hash === "#ar" ? "ar"
                     : "en";
 
