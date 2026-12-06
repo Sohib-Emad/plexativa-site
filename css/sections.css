@@ -1,0 +1,660 @@
+/* Sections ---------------------------------------------------------------- */
+section {
+    padding: 96px 0;
+    border-top: 1px solid var(--line);
+    scroll-margin-top: 88px;
+}
+
+.k {
+    font-size: 12px;
+    letter-spacing: .35em;
+    color: var(--mut);
+    margin-bottom: 16px;
+}
+
+h2 {
+    font-size: clamp(30px, 4.2vw, 48px);
+    letter-spacing: -.025em;
+    line-height: 1.1;
+    max-width: 720px;
+    margin-bottom: 56px;
+}
+
+/* Services ---------------------------------------------------------------- */
+.g3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.card {
+    background: linear-gradient(160deg, #141415, var(--card));
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 32px;
+    transition: border-color .2s ease, transform .2s ease;
+}
+
+.card:hover {
+    border-color: #44444a;
+}
+
+.card .n {
+    font-size: 12px;
+    color: var(--mut);
+    letter-spacing: .2em;
+    font-variant-numeric: tabular-nums;
+}
+
+.card h3 {
+    font-size: 22px;
+    margin: 40px 0 10px;
+    letter-spacing: -.01em;
+}
+
+.card p {
+    color: var(--mut);
+    font-size: 15px;
+}
+
+@media (hover: hover) {
+    .card:hover {
+        transform: translateY(-3px);
+    }
+}
+
+/* Process ----------------------------------------------------------------- */
+.steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--line);
+}
+
+.step {
+    padding-block-start: 32px;
+    padding-inline-end: 28px;
+}
+
+.step b {
+    display: block;
+    font-size: 44px;
+    font-weight: 300;
+    color: #707078;
+    letter-spacing: -.03em;
+    margin-bottom: 16px;
+    font-variant-numeric: tabular-nums;
+}
+
+.step h3 {
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.step p {
+    color: var(--mut);
+    font-size: 15px;
+}
+
+/* Why --------------------------------------------------------------------- */
+.why {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+    align-items: center;
+}
+
+.why-title {
+    margin-bottom: 0;
+}
+
+.why ul {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 22px;
+}
+
+.why li {
+    padding-inline-start: 30px;
+    position: relative;
+    color: var(--mut);
+}
+
+.why li b {
+    color: var(--fg);
+    display: block;
+    font-size: 17px;
+}
+
+.why li::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    top: 8px;
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    background: linear-gradient(135deg, #fff, #666);
+    transform: rotate(45deg);
+}
+
+/* Team -------------------------------------------------------------------- */
+#team .w {
+    text-align: center;
+}
+
+#team .k,
+#team h2 {
+    text-align: center;
+    margin-inline: auto;
+}
+
+#team h2 {
+    margin-bottom: 0;
+}
+
+.team {
+    margin-top: 56px;
+}
+
+/* Org tree: centered pyramid with hairline connectors.
+   Connector positions are percentages of the row, so they stay locked to
+   the card centers at any viewport width. */
+.team-tree {
+    --tree-line: #5c5c64;
+    --tree-stem: 26px;
+    --tree-gap: 54px;
+    --tree-pad: clamp(14px, 3vw, 30px);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 760px;
+    margin-inline: auto;
+}
+
+.tree-tier {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.tree-caption {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    width: 100%;
+    margin: 0 0 20px;
+    color: #b9b9bf;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .24em;
+    text-transform: uppercase;
+}
+
+.tree-caption::before,
+.tree-caption::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+}
+
+.tree-caption::before {
+    background: linear-gradient(to right, transparent, var(--tree-line) 14%);
+}
+
+.tree-caption::after {
+    background: linear-gradient(to left, transparent, var(--tree-line) 14%);
+}
+
+.tree-caption span {
+    flex: none;
+}
+
+.tree-row {
+    width: 100%;
+    display: grid;
+}
+
+.tree-row--branch {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding-bottom: var(--tree-stem);
+}
+
+.tree-row--single {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.tree-node {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-inline: var(--tree-pad);
+}
+
+/* Stem from each parent card down to the joining bar */
+.tree-row--branch .tree-node::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    width: 1px;
+    height: var(--tree-stem);
+    background: var(--tree-line);
+    transform: translateX(-50%);
+}
+
+/* Joining bar and trunk between two tiers */
+.tree-link {
+    position: relative;
+    width: 100%;
+    height: var(--tree-gap);
+}
+
+.tree-link::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 1px;
+    height: 100%;
+    background: var(--tree-line);
+    transform: translateX(-50%);
+}
+
+.tree-link--branch::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 25%;
+    right: 25%;
+    height: 1px;
+    background: var(--tree-line);
+}
+
+.member {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    max-width: 300px;
+    aspect-ratio: 5 / 6;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    background: #09090b;
+    text-align: start;
+    transition: border-color .25s ease, transform .25s ease, box-shadow .25s ease;
+}
+
+.member img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    background: #050506;
+}
+
+.member::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(to top,
+            rgba(4, 4, 6, .94) 0%,
+            rgba(4, 4, 6, .74) 24%,
+            rgba(4, 4, 6, 0) 60%);
+    pointer-events: none;
+}
+
+.member-body {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 2;
+    padding: 0 20px 22px;
+}
+
+.member-body h3 {
+    font-size: 19px;
+    line-height: 1.2;
+    letter-spacing: .03em;
+    text-transform: uppercase;
+}
+
+.member-role {
+    margin-top: 7px;
+    color: #b9b9bf;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+}
+
+@media (hover: hover) {
+    .member:hover {
+        transform: translateY(-4px);
+        border-color: #4a4a52;
+        box-shadow: 0 22px 48px rgba(0, 0, 0, .65);
+    }
+}
+
+/* Selected work ----------------------------------------------------------- */
+.work-soon {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    position: relative;
+    overflow: hidden;
+    padding: 40px;
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    background: linear-gradient(160deg, #0f0f11, #08080a);
+}
+
+.work-soon::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(600px 200px at 12% 18%, rgba(255, 255, 255, .06), transparent 60%);
+    pointer-events: none;
+}
+
+.ws-logo {
+    flex: none;
+    width: 76px;
+    height: 76px;
+    animation: float 6s ease-in-out infinite;
+}
+
+.ws-copy {
+    flex: 1;
+    position: relative;
+}
+
+.ws-copy h3 {
+    font-size: 22px;
+    letter-spacing: -.01em;
+    margin-bottom: 10px;
+}
+
+.ws-copy p {
+    color: var(--mut);
+    font-size: 15.5px;
+    max-width: 640px;
+}
+
+.work-soon .btn {
+    position: relative;
+    flex: none;
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+/* Technology -------------------------------------------------------------- */
+.tech {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 8px;
+}
+
+.tc {
+    background: linear-gradient(160deg, #141415, #0b0b0c);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 24px 24px 26px;
+    transition: border-color .2s ease, transform .2s ease;
+}
+
+.tc:hover {
+    border-color: #44444a;
+}
+
+.tc h3 {
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.tc p {
+    color: var(--mut);
+    font-size: 14.5px;
+    line-height: 1.6;
+}
+
+.tnote {
+    color: var(--mut);
+    margin-top: 26px;
+    font-size: 15px;
+}
+
+@media (hover: hover) {
+    .tc:hover {
+        transform: translateY(-3px);
+    }
+}
+
+/* Contact ----------------------------------------------------------------- */
+.contact {
+    padding: 120px 0;
+    text-align: center;
+}
+
+.contact h2 {
+    margin: 0 auto 18px;
+}
+
+.contact-lead {
+    color: var(--mut);
+    margin-bottom: 34px;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1.35fr .9fr;
+    gap: 18px;
+    margin-top: 40px;
+    text-align: start;
+}
+
+.cform,
+.cdirect {
+    background: linear-gradient(160deg, #0e0e10, #070708);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 28px;
+}
+
+.field {
+    margin-bottom: 16px;
+}
+
+.field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--mut);
+    margin-bottom: 7px;
+}
+
+.field .opt {
+    font-weight: 400;
+    color: #66666c;
+}
+
+.field input,
+.field select,
+.field textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid #2a2a2e;
+    background: #0a0a0b;
+    color: var(--fg);
+    font: inherit;
+    font-size: 15px;
+    transition: border-color .15s ease;
+}
+
+.field textarea {
+    resize: vertical;
+    min-height: 96px;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+    color: #5c5c63;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+    border-color: #777;
+}
+
+.cform-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 4px;
+}
+
+.form-note {
+    margin-top: 14px;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: #6f6f76;
+}
+
+.form-status {
+    margin-top: 10px;
+    min-height: 1.2em;
+    font-size: 13.5px;
+    color: #9fe0b0;
+}
+
+.cdirect h3 {
+    font-size: 18px;
+    margin-bottom: 18px;
+}
+
+.cdirect-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    padding: 13px 0;
+    border-bottom: 1px solid #17171a;
+    font-size: 14.5px;
+    transition: color .15s ease;
+}
+
+.cdirect-row:hover {
+    color: #fff;
+}
+
+.cd-label {
+    color: var(--mut);
+    font-size: 13px;
+}
+
+.response {
+    margin: 18px 0;
+    font-size: 13.5px;
+    color: #6f6f76;
+}
+
+.socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    font-size: 13.5px;
+    color: var(--mut);
+}
+
+.socials a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.socials a:hover {
+    color: #fff;
+}
+
+/* Footer ------------------------------------------------------------------ */
+footer {
+    border-top: 1px solid var(--line);
+    padding: 34px 0 96px;
+    color: var(--mut);
+    font-size: 13px;
+}
+
+.footer-inner {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+}
+
+.footer-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.footer-links a:hover {
+    color: #fff;
+}
+
+/* WhatsApp float ---------------------------------------------------------- */
+.wa {
+    position: fixed;
+    bottom: 22px;
+    inset-inline-end: 22px;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--accent);
+    color: #04210f;
+    font-weight: 700;
+    font-size: 15px;
+    padding: 14px 20px;
+    border-radius: 999px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, .6), 0 0 0 1px rgba(255, 255, 255, .08);
+    transition: transform .2s ease, background .2s ease;
+}
+
+.wa:hover {
+    background: #3ee07e;
+}
+
+.wa svg {
+    flex: none;
+}
+
+@media (hover: hover) {
+    .wa:hover {
+        transform: translateY(-2px);
+    }
+}

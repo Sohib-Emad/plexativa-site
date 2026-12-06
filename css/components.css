@@ -1,0 +1,510 @@
+/* Navigation -------------------------------------------------------------- */
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(0, 0, 0, .82);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+}
+
+.nav-inner {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    height: 68px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    flex: none;
+    font-weight: 600;
+    letter-spacing: .32em;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.brand img {
+    width: 34px;
+    height: 34px;
+    object-fit: cover;
+    object-position: center;
+}
+
+.nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+    margin: 0 auto;
+    padding: 0;
+    font-size: 18px;
+    color: var(--mut);
+}
+
+.nav-links a {
+    display: inline-block;
+    padding: 6px 0;
+    transition: color .15s ease;
+}
+
+.nav-links a:hover {
+    color: var(--fg);
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: none;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 26px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.2;
+    background: var(--fg);
+    color: #000;
+    cursor: pointer;
+    text-align: center;
+    transition: background .2s ease, border-color .2s ease, color .2s ease, transform .2s ease;
+}
+
+.btn:hover {
+    background: #fff;
+}
+
+.btn.o {
+    background: none;
+    color: var(--fg);
+    border-color: #333;
+}
+
+.btn.o:hover {
+    border-color: #777;
+    background: #0c0c0e;
+}
+
+.lang {
+    background: none;
+    border: 1px solid #333;
+    color: var(--fg);
+    border-radius: 999px;
+    padding: 9px 16px;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 1.2;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: border-color .2s ease;
+}
+
+.lang:hover {
+    border-color: #777;
+}
+
+/* Mobile menu button */
+.burger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 42px;
+    height: 42px;
+    padding: 0 9px;
+    background: none;
+    border: 1px solid #333;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.burger span {
+    display: block;
+    height: 2px;
+    width: 100%;
+    background: var(--fg);
+    border-radius: 2px;
+    transition: transform .2s ease, opacity .2s ease;
+}
+
+.burger[aria-expanded="true"] span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.burger[aria-expanded="true"] span:nth-child(2) {
+    opacity: 0;
+}
+
+.burger[aria-expanded="true"] span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+.mobile-menu {
+    position: absolute;
+    top: 100%;
+    inset-inline: 0;
+    background: #050506;
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 24px 40px rgba(0, 0, 0, .6);
+}
+
+.mobile-menu[hidden] {
+    display: none;
+}
+
+.mobile-menu .w {
+    display: flex;
+    flex-direction: column;
+    padding-top: 10px;
+    padding-bottom: 20px;
+}
+
+.mobile-menu a:not(.btn) {
+    padding: 13px 0;
+    font-size: 16px;
+    color: var(--mut);
+    border-bottom: 1px solid #141417;
+}
+
+.mobile-menu a:not(.btn):hover {
+    color: var(--fg);
+}
+
+.mobile-menu .btn {
+    margin-top: 16px;
+    text-align: center;
+}
+
+/* Hero -------------------------------------------------------------------- */
+.hero {
+    position: relative;
+    text-align: center;
+    padding: 40px 0 110px;
+    overflow: hidden;
+    scroll-margin-top: 88px;
+}
+
+.hero-bloom {
+    position: absolute;
+    inset-inline: 0;
+    top: -26%;
+    height: 108%;
+    pointer-events: none;
+    background:
+        radial-gradient(26% 34% at 50% 34%, rgba(200, 226, 255, .30), transparent 66%),
+        radial-gradient(46% 56% at 50% 40%, rgba(116, 172, 255, .22), transparent 72%),
+        radial-gradient(28% 32% at 16% 30%, rgba(150, 200, 255, .18), transparent 74%),
+        radial-gradient(28% 32% at 84% 32%, rgba(128, 170, 255, .17), transparent 74%);
+    opacity: 0;
+    animation: bloom-in 4.2s ease-out .06s both;
+}
+
+/* One soft flash over the whole hero when the page opens. */
+.hero::after {
+    content: "";
+    position: absolute;
+    inset-inline: -12%;
+    top: -34%;
+    height: 112%;
+    pointer-events: none;
+    background: radial-gradient(46% 46% at 50% 38%,
+            rgba(255, 255, 255, .20),
+            rgba(168, 206, 255, .10) 46%,
+            transparent 72%);
+    opacity: 0;
+    animation: hero-wash 3.6s ease-out .12s both;
+}
+
+.hero .w {
+    position: relative;
+}
+
+.logo-wrap {
+    position: relative;
+    width: min(760px, 100%);
+    margin: 0 auto;
+    cursor: pointer;
+    animation: logo-pop 1.5s cubic-bezier(.2, .85, .25, 1) .32s both;
+}
+
+.logo-wrap:focus-visible {
+    outline: 1px solid rgba(200, 226, 255, .6);
+    outline-offset: 12px;
+    border-radius: 24px;
+}
+
+.logo-stage {
+    position: relative;
+    width: 100%;
+    transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(var(--lift, 0px)) scale(var(--press, 1));
+    transition: transform .35s cubic-bezier(.2, .85, .25, 1);
+}
+
+.logo-wrap:hover .logo-stage,
+.logo-wrap:focus-visible .logo-stage {
+    --lift: -3px;
+}
+
+.logo-wrap:active .logo-stage {
+    --press: .985;
+}
+
+.logo-wrap .herologo {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* Light layers. The halo uses a pre-blurred alpha asset so it spills past the
+   logo; the inner light and the sweeps are masked to the logo silhouette. */
+.logo-glow,
+.logo-lit,
+.logo-shine {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    mix-blend-mode: screen;
+}
+
+.logo-lit,
+.logo-shine {
+    -webkit-mask-image: url("../assets/logo-mask.png");
+    mask-image: url("../assets/logo-mask.png");
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+}
+
+.logo-glow {
+    background: url("../assets/logo-glow.webp") center / 100% 100% no-repeat;
+    opacity: 0;
+    transition: filter .35s ease;
+    animation: glow-in 3.4s ease-out .18s both, glow-breathe 7.5s ease-in-out 3.6s infinite;
+}
+
+.logo-wrap:hover .logo-glow,
+.logo-wrap:focus-visible .logo-glow {
+    filter: brightness(1.22);
+}
+
+/* Inner glass light: a corner sheen plus a cool core. */
+.logo-lit {
+    background:
+        linear-gradient(142deg,
+            rgba(255, 255, 255, .60) 0%,
+            rgba(255, 255, 255, .14) 24%,
+            transparent 46%),
+        radial-gradient(70% 92% at var(--px, 48%) var(--py, 26%),
+            rgba(232, 244, 255, .95),
+            rgba(150, 198, 255, .46) 55%,
+            rgba(78, 128, 220, .12) 84%);
+    opacity: 0;
+    transition: filter .35s ease;
+    animation: lit-in 2.8s cubic-bezier(.24, .7, .2, 1) .16s both,
+        lit-breathe 8s ease-in-out 3s infinite;
+}
+
+.logo-wrap:hover .logo-lit,
+.logo-wrap:focus-visible .logo-lit {
+    filter: brightness(1.3);
+}
+
+/* Two specular sweeps: a strong one on entry, a soft echo a moment later. */
+.logo-shine {
+    overflow: hidden;
+}
+
+.logo-shine i {
+    position: absolute;
+    top: -16%;
+    bottom: -16%;
+    left: 0;
+    width: 55%;
+    background: linear-gradient(90deg,
+            transparent,
+            rgba(140, 205, 255, .32) 26%,
+            #fff 46%,
+            #fff 54%,
+            rgba(255, 176, 255, .30) 74%,
+            transparent);
+    transform: translateX(-190%) skewX(-22deg);
+    animation: shine-sweep 1.35s cubic-bezier(.5, .05, .2, 1) .40s 1 both;
+}
+
+.logo-shine i+i {
+    width: 46%;
+    background: linear-gradient(90deg,
+            transparent,
+            rgba(185, 222, 255, .26) 34%,
+            rgba(255, 255, 255, .92) 50%,
+            transparent 68%);
+    animation: shine-sweep 1.7s cubic-bezier(.5, .05, .2, 1) 1.95s 1 both;
+}
+
+@keyframes bloom-in {
+    0% {
+        opacity: 0;
+        transform: scale(.94);
+    }
+
+    18% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: .64;
+        transform: scale(1);
+    }
+}
+
+@keyframes hero-wash {
+    0% {
+        opacity: 0;
+    }
+
+    14% {
+        opacity: 1;
+    }
+
+    52% {
+        opacity: .4;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+@keyframes logo-pop {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    26% {
+        transform: scale(1.024);
+    }
+
+    62% {
+        transform: scale(.999);
+    }
+}
+
+@keyframes glow-in {
+    0% {
+        opacity: 0;
+    }
+
+    26% {
+        opacity: .95;
+    }
+
+    100% {
+        opacity: .46;
+    }
+}
+
+@keyframes glow-breathe {
+
+    0%,
+    100% {
+        opacity: .46;
+    }
+
+    50% {
+        opacity: .68;
+    }
+}
+
+@keyframes lit-in {
+    0% {
+        opacity: 0;
+    }
+
+    24% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: .34;
+    }
+}
+
+@keyframes lit-breathe {
+
+    0%,
+    100% {
+        opacity: .34;
+    }
+
+    50% {
+        opacity: .52;
+    }
+}
+
+@keyframes shine-sweep {
+    0% {
+        transform: translateX(-190%) skewX(-22deg);
+    }
+
+    100% {
+        transform: translateX(420%) skewX(-22deg);
+    }
+}
+
+.no-glow .hero-bloom,
+.no-glow .hero::after,
+.no-glow .logo-wrap,
+.no-glow .logo-glow,
+.no-glow .logo-lit,
+.no-glow .logo-shine i {
+    animation: none !important;
+}
+
+.eyebrow {
+    font-size: 12px;
+    letter-spacing: .4em;
+    color: var(--mut);
+    margin-top: 4px;
+}
+
+h1 {
+    font-size: clamp(38px, 6.4vw, 76px);
+    line-height: 1.04;
+    letter-spacing: -.03em;
+    font-weight: 700;
+    margin: 22px auto 20px;
+    max-width: 900px;
+    color: var(--fg);
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+    h1 {
+        background: linear-gradient(180deg, #fff, #8a8a90);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+}
+
+.hero p {
+    color: var(--mut);
+    font-size: 19px;
+    max-width: 620px;
+    margin: 0 auto 34px;
+}
+
+.cta {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+}

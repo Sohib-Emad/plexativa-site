@@ -1,0 +1,274 @@
+/* Mobile: vertical rail with one continuous spine */
+@media (max-width: 768px) {
+    .team {
+        margin-top: 40px;
+    }
+
+    .team-tree {
+        display: block;
+        max-width: 560px;
+        padding-inline-start: 20px;
+    }
+
+    .team-tree::before {
+        content: "";
+        position: absolute;
+        top: 4px;
+        bottom: 4px;
+        inset-inline-start: 0;
+        width: 1px;
+        background: var(--tree-line);
+    }
+
+    .team-tree > .tree-tier:not(:first-child) {
+        margin-top: 28px;
+    }
+
+    .tree-tier {
+        display: block;
+    }
+
+    .tree-caption {
+        justify-content: flex-start;
+        gap: 0;
+        margin-bottom: 14px;
+    }
+
+    .tree-caption::before {
+        display: none;
+    }
+
+    .tree-caption::after {
+        flex: 1;
+        margin-inline-start: 14px;
+    }
+
+    .tree-link {
+        display: none;
+    }
+
+    .tree-row,
+    .tree-row--branch,
+    .tree-row--single {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        padding-bottom: 0;
+    }
+
+    .tree-row--branch .tree-node::after {
+        display: none;
+    }
+
+    .tree-node {
+        padding-inline: 0;
+    }
+
+    .tree-node::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        inset-inline-start: -20px;
+        width: 20px;
+        height: 1px;
+        background: var(--tree-line);
+    }
+
+    .member {
+        display: grid;
+        grid-template-columns: 94px minmax(0, 1fr);
+        max-width: none;
+        min-height: 106px;
+        aspect-ratio: auto;
+    }
+
+    .member img {
+        position: static;
+        width: 94px;
+        height: 100%;
+        min-height: 106px;
+    }
+
+    .member::after {
+        display: none;
+    }
+
+    .member-body {
+        position: static;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 14px 18px;
+        background: linear-gradient(120deg, #111114, #09090b);
+    }
+
+    .member-body h3 {
+        font-size: 17px;
+    }
+}
+
+/* Responsive -------------------------------------------------------------- */
+@media (max-width: 960px) {
+    .nav-links {
+        gap: 20px;
+    }
+}
+
+@media (max-width: 860px) {
+
+    .nav-links,
+    .nav-cta {
+        display: none;
+    }
+
+    .burger {
+        display: flex;
+    }
+
+    .nav-actions {
+        margin-inline-start: auto;
+    }
+
+    .g3,
+    .why {
+        grid-template-columns: 1fr;
+    }
+
+    .why {
+        gap: 36px;
+    }
+
+    .steps {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .hero {
+        padding: 60px 0 80px;
+    }
+
+    section {
+        padding: 70px 0;
+    }
+
+    .tech {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .work-soon {
+        flex-wrap: wrap;
+    }
+
+    .ws-copy {
+        flex-basis: calc(100% - 108px);
+    }
+
+    .work-soon .btn {
+        margin-inline-start: 108px;
+    }
+}
+
+@media (max-width: 600px) {
+    .steps {
+        grid-template-columns: 1fr;
+    }
+
+    .steps .step {
+        padding-inline-end: 0;
+        padding-bottom: 26px;
+        border-bottom: 1px solid #141417;
+    }
+
+    .steps .step:last-child {
+        border-bottom: 0;
+        padding-bottom: 0;
+    }
+
+    .tech {
+        grid-template-columns: 1fr;
+    }
+
+    .contact {
+        padding: 80px 0;
+    }
+
+    .work-soon {
+        padding: 28px;
+        gap: 20px;
+    }
+
+    .ws-copy {
+        flex-basis: 100%;
+    }
+
+    .work-soon .btn {
+        margin-inline-start: 0;
+    }
+
+    .cform,
+    .cdirect {
+        padding: 22px;
+    }
+}
+
+@media (max-width: 480px) {
+    .w {
+        padding: 0 18px;
+    }
+
+    .brand {
+        letter-spacing: .15em;
+        font-size: 11px;
+    }
+
+    .brand img {
+        width: 28px;
+        height: 28px;
+    }
+
+    .lang {
+        padding: 8px 12px;
+        font-size: 13px;
+    }
+
+    .btn {
+        padding: 12px 20px;
+        font-size: 13.5px;
+    }
+
+    .nav-inner {
+        gap: 8px;
+    }
+
+    .wa {
+        bottom: 16px;
+        inset-inline-end: 16px;
+        padding: 14px;
+    }
+
+    .wa span {
+        display: none;
+    }
+
+    footer {
+        padding-bottom: 86px;
+    }
+}
+
+@media (max-width: 400px) {
+    .brand span {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    .brand {
+        gap: 0;
+    }
+}

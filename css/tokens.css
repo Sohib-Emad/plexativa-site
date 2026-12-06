@@ -1,0 +1,34 @@
+/*
+==========================================================================
+    Plexativa — styles
+    Black & silver, Inter (Latin) / Noto Sans Arabic (RTL), no build step.
+==========================================================================
+*/
+
+/* Fonts (self-hosted, variable) ------------------------------------------- */
+@font-face {
+    font-family: "Inter";
+    src: url("../fonts/inter.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Noto Sans Arabic";
+    src: url("../fonts/noto-arabic.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* Tokens ------------------------------------------------------------------ */
+:root {
+    --bg: #000;
+    --fg: #f2f2f2;
+    --mut: #8d8d92;
+    --line: #1e1e21;
+    --card: #0b0b0c;
+    --accent: #25d366;
+    color-scheme: dark;
+}

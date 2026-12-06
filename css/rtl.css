@@ -1,0 +1,28 @@
+/* RTL --------------------------------------------------------------------- */
+html[dir="rtl"] body {
+    font-family: "Noto Sans Arabic", "Inter", "Segoe UI", Tahoma, Arial, sans-serif;
+}
+
+html[dir="rtl"] .k,
+html[dir="rtl"] .eyebrow,
+html[dir="rtl"] .brand,
+html[dir="rtl"] .card .n,
+html[dir="rtl"] .tree-caption,
+html[dir="rtl"] .member-body h3,
+html[dir="rtl"] .member-role {
+    letter-spacing: 0;
+}
+
+html[dir="rtl"] h1,
+html[dir="rtl"] h2 {
+    letter-spacing: 0;
+    line-height: 1.25;
+}
+
+html[dir="rtl"] .brand {
+    font-size: 14px;
+}
+
+html[dir="rtl"] .eyebrow {
+    letter-spacing: .12em;
+}
