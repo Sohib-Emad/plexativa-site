@@ -472,30 +472,36 @@
             var status = d.getElementById("form-status");
             var current = "en";
 
-            var TEAM_MEMBERS = [
+            var TEAM_TREE = [
                 {
-                    nameEn: "Abdulbaqi Nour",
-                    nameAr: "عبد الباقي نور",
                     roleEn: "Founder & CEO",
                     roleAr: "المؤسس والرئيس التنفيذي",
-                    image: "assets/team-abdulbaqi-560.webp",
-                    imageSrcSet: "assets/team-abdulbaqi-400.webp 400w, assets/team-abdulbaqi-560.webp 560w"
+                    members: [
+                        {
+                            nameEn: "Abdulbaqi Nour",
+                            nameAr: "عبد الباقي نور",
+                            image: "assets/team-abdulbaqi-560.webp",
+                            imageSrcSet: "assets/team-abdulbaqi-400.webp 400w, assets/team-abdulbaqi-560.webp 560w"
+                        },
+                        {
+                            nameEn: "Sohib Emad",
+                            nameAr: "صهيب عماد",
+                            image: "assets/team-sohib-560.webp",
+                            imageSrcSet: "assets/team-sohib-400.webp 400w, assets/team-sohib-560.webp 560w"
+                        }
+                    ]
                 },
                 {
-                    nameEn: "Sohib Emad",
-                    nameAr: "صهيب عماد",
-                    roleEn: "Founder & CEO",
-                    roleAr: "المؤسس والرئيس التنفيذي",
-                    image: "assets/team-sohib-560.webp",
-                    imageSrcSet: "assets/team-sohib-400.webp 400w, assets/team-sohib-560.webp 560w"
-                },
-                {
-                    nameEn: "Ahmad Abdallah",
-                    nameAr: "أحمد عبد الله",
                     roleEn: "Head of Web",
                     roleAr: "رئيس قسم الويب",
-                    image: "assets/team-ahmad-560.webp",
-                    imageSrcSet: "assets/team-ahmad-400.webp 400w, assets/team-ahmad-560.webp 560w"
+                    members: [
+                        {
+                            nameEn: "Ahmad Abdallah",
+                            nameAr: "أحمد عبد الله",
+                            image: "assets/team-ahmad-560.webp",
+                            imageSrcSet: "assets/team-ahmad-400.webp 400w, assets/team-ahmad-560.webp 560w"
+                        }
+                    ]
                 }
             ];
 
@@ -546,17 +552,25 @@
             function renderTeam(lang) {
                 var container = d.getElementById("team-container");
                 if (!container) return;
-                container.innerHTML = TEAM_MEMBERS.map(function (member) {
-                    var name = lang === "ar" ? member.nameAr : member.nameEn;
-                    var role = lang === "ar" ? member.roleAr : member.roleEn;
-                    return '<article class="member">' +
-                        '<img src="' + member.image + '" srcset="' + member.imageSrcSet + '" alt="' + name + '" loading="lazy" decoding="async">' +
-                        '<h3>' +
-                        '<span>' + name + '</span>' +
-                        '<small>' + role + '</small>' +
-                        '</h3>' +
-                        '</article>';
-                }).join("");
+                container.innerHTML = '<div class="team-tree">' + TEAM_TREE.map(function (group, index) {
+                    var role = lang === "ar" ? group.roleAr : group.roleEn;
+                    var members = group.members.map(function (member) {
+                        var name = lang === "ar" ? member.nameAr : member.nameEn;
+                        return '<article class="member">' +
+                            '<img src="' + member.image + '" srcset="' + member.imageSrcSet + '" alt="' + name + '" loading="lazy" decoding="async">' +
+                            '<h3>' +
+                            '<span>' + name + '</span>' +
+                            '<small>' + role + '</small>' +
+                            '</h3>' +
+                            '</article>';
+                    }).join("");
+                    var connector = index < TEAM_TREE.length - 1 ? '<div class="tree-connector" aria-hidden="true"></div>' : '';
+                    return '<section class="tree-level">' +
+                        '<p class="tree-role">' + role + '</p>' +
+                        '<div class="tree-members">' + members + '</div>' +
+                        connector +
+                        '</section>';
+                }).join("") + '</div>';
             }
 
             function syncUrl(lang) {

@@ -754,14 +754,61 @@ h2 {
 }
 
 .team {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 320px));
-    gap: 32px;
-    justify-content: center;
     margin-top: 48px;
 }
 
+.team-tree {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+}
+
+.tree-level {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.tree-role {
+    margin: 0 0 20px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: .24em;
+    text-transform: uppercase;
+    color: #9a9a9e;
+}
+
+.tree-members {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 32px;
+}
+
+.tree-connector {
+    position: relative;
+    width: 1px;
+    height: 36px;
+    margin: 20px 0;
+    background: #5e5e64;
+}
+
+.tree-connector::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: min(320px, calc(100vw - 180px));
+    height: 1px;
+    background: #5e5e64;
+    transform: translateX(-50%);
+}
+
 .member {
+    width: min(100%, 320px);
     background: #09090b;
     border: 1px solid var(--line);
     border-radius: 22px;
@@ -1194,9 +1241,13 @@ html[dir="rtl"] .eyebrow {
         padding: 70px 0;
     }
 
-    .team {
-        grid-template-columns: minmax(0, 340px);
-        gap: 32px;
+    .tree-members {
+        gap: 24px;
+    }
+
+    .tree-connector {
+        height: 28px;
+        margin: 16px 0;
     }
 
     .tech {
