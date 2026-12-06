@@ -6,7 +6,6 @@ nav {
     background: rgba(0, 0, 0, .82);
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--line);
 }
 
 .nav-inner {
@@ -40,7 +39,7 @@ nav {
     list-style: none;
     margin: 0 auto;
     padding: 0;
-    font-size: 18px;
+    font-size: 16px;
     color: var(--mut);
 }
 
@@ -259,6 +258,7 @@ nav {
     display: block;
     width: 100%;
     height: auto;
+    animation: detail-in 1.9s cubic-bezier(.22, .8, .2, 1) .12s both;
 }
 
 /* Light layers. The halo uses a pre-blurred alpha asset so it spills past the
@@ -292,6 +292,30 @@ nav {
 .logo-wrap:hover .logo-glow,
 .logo-wrap:focus-visible .logo-glow {
     filter: brightness(1.22);
+}
+
+/* Mask-driven silhouette. It wipes in on entry, then fades away so the
+   detailed metallic logo remains the final visible artwork. */
+.logo-silhouette {
+    --reveal-a: 100%;
+    --reveal-b: 0%;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    mix-blend-mode: screen;
+    -webkit-mask-image: url("../assets/logo-mask.png");
+    mask-image: url("../assets/logo-mask.png");
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+    background: linear-gradient(105deg,
+            rgba(120, 180, 255, .05) 0%,
+            rgba(255, 255, 255, .96) 34%,
+            rgba(255, 255, 255, .92) 52%,
+            rgba(140, 195, 255, .05) 78%);
+    opacity: 0;
+    animation: silhouette-reveal 1.9s cubic-bezier(.22, .8, .2, 1) .12s both;
 }
 
 /* Inner glass light: a corner sheen plus a cool core. */
@@ -460,10 +484,44 @@ nav {
     }
 }
 
+@keyframes detail-in {
+    0%,
+    42% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+@keyframes silhouette-reveal {
+    0% {
+        clip-path: inset(0 var(--reveal-a) 0 var(--reveal-b));
+        opacity: 0;
+    }
+
+    12% {
+        opacity: 1;
+    }
+
+    68% {
+        clip-path: inset(0 0 0 0);
+        opacity: .92;
+    }
+
+    100% {
+        clip-path: inset(0 0 0 0);
+        opacity: 0;
+    }
+}
+
 .no-glow .hero-bloom,
 .no-glow .hero::after,
 .no-glow .logo-wrap,
 .no-glow .logo-glow,
+.no-glow .herologo,
+.no-glow .logo-silhouette,
 .no-glow .logo-lit,
 .no-glow .logo-shine i {
     animation: none !important;

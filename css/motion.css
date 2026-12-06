@@ -35,6 +35,12 @@
         opacity: .22;
     }
 
+    .logo-wrap .herologo {
+        animation: none !important;
+        opacity: 1 !important;
+    }
+
+    .logo-silhouette,
     .logo-shine,
     .logo-shine i {
         animation: none;

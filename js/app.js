@@ -295,6 +295,18 @@
             heroLogo.addEventListener("pointerleave", resetPointer);
             heroLogo.addEventListener("blur", resetPointer);
         }
+
+        // The logo now lives below the fold. Replay the glass intro when it
+        // first enters the viewport, instead of burning it on page load.
+        if ("IntersectionObserver" in window) {
+            const logoObserver = new IntersectionObserver((entries) => {
+                if (entries.some((entry) => entry.isIntersecting)) {
+                    logoObserver.disconnect();
+                    replayGlow();
+                }
+            }, { threshold: 0.35 });
+            logoObserver.observe(heroLogo);
+        }
     }
 
     // Footer year

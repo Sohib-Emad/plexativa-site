@@ -26,3 +26,8 @@ html[dir="rtl"] .brand {
 html[dir="rtl"] .eyebrow {
     letter-spacing: .12em;
 }
+
+html[dir="rtl"] .logo-silhouette {
+    --reveal-a: 0%;
+    --reveal-b: 100%;
+}

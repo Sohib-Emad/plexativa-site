@@ -107,6 +107,20 @@ h2 {
     margin-bottom: 0;
 }
 
+.why-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.why-visual .logo-wrap {
+    max-width: 520px;
+}
+
+.why-content .why-title {
+    margin-bottom: 36px;
+}
+
 .why ul {
     list-style: none;
     padding: 0;
