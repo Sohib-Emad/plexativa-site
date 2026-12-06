@@ -135,14 +135,16 @@
         <header class="hero" id="top">
             <div class="hero-bloom" aria-hidden="true"></div>
             <div class="w">
-                <div class="logo-wrap">
-                    <img class="herologo" src="assets/hero-logo-1140.webp"
-                        srcset="assets/hero-logo-760.webp 760w, assets/hero-logo-1140.webp 1140w, assets/hero-logo-1536.webp 1536w"
-                        sizes="(max-width:820px) 100vw, 760px" width="1536" height="1024" alt="Plexativa"
-                        fetchpriority="high" decoding="async">
-                    <span class="logo-glow" aria-hidden="true"></span>
-                    <span class="logo-lit" aria-hidden="true"></span>
-                    <span class="logo-shine" aria-hidden="true"><i></i><i></i></span>
+                <div class="logo-wrap" role="button" tabindex="0" aria-label="Replay logo animation">
+                    <div class="logo-stage">
+                        <img class="herologo" src="assets/hero-logo-1140.webp"
+                            srcset="assets/hero-logo-760.webp 760w, assets/hero-logo-1140.webp 1140w, assets/hero-logo-1536.webp 1536w"
+                            sizes="(max-width:820px) 100vw, 760px" width="1536" height="1024" alt="Plexativa"
+                            fetchpriority="high" decoding="async">
+                        <span class="logo-glow" aria-hidden="true"></span>
+                        <span class="logo-lit" aria-hidden="true"></span>
+                        <span class="logo-shine" aria-hidden="true"><i></i><i></i></span>
+                    </div>
                 </div>
                 <div class="eyebrow"><span data-en="SOFTWARE STUDIO" data-ar="استوديو برمجيات">SOFTWARE STUDIO</span>
                 </div>
@@ -618,6 +620,11 @@
 
                 renderTeam(current);
 
+                const logoControl = d.querySelector(".logo-wrap");
+                if (logoControl) {
+                    logoControl.setAttribute("aria-label", current === "ar" ? "إعادة تشغيل حركة الشعار" : "Replay logo animation");
+                }
+
                 langBtn.textContent = current === "ar" ? "English" : "العربية";
                 langBtn.setAttribute("aria-label", m.switchTo);
 
@@ -707,19 +714,48 @@
                 }
             });
 
-            // Glass light-up: replay the intro animation (e.g. from the hero logo).
-            function replayGlow() {
-                const wrap = d.querySelector(".logo-wrap");
-                if (!wrap) return;
-                d.body.classList.add("no-glow");
-                void wrap.offsetWidth;
-                d.body.classList.remove("no-glow");
-            }
-
+            // Integrated hero logo motion: pointer-tracked light, hover lift,
+            // press feedback, and a full glass intro replay on click or keyboard.
+            const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
             const heroLogo = d.querySelector(".logo-wrap");
+
             if (heroLogo) {
-                heroLogo.style.cursor = "pointer";
+                function replayGlow() {
+                    if (reduceMotion.matches) return;
+                    d.body.classList.add("no-glow");
+                    void heroLogo.offsetWidth;
+                    d.body.classList.remove("no-glow");
+                }
+
+                function resetPointer() {
+                    heroLogo.style.setProperty("--px", "48%");
+                    heroLogo.style.setProperty("--py", "26%");
+                    heroLogo.style.setProperty("--tilt-x", "0deg");
+                    heroLogo.style.setProperty("--tilt-y", "0deg");
+                }
+
                 heroLogo.addEventListener("click", replayGlow);
+                heroLogo.addEventListener("keydown", (event) => {
+                    if (event.key === "Enter" || event.key === " " || event.key === "Spacebar") {
+                        event.preventDefault();
+                        replayGlow();
+                    }
+                });
+
+                if (!reduceMotion.matches) {
+                    heroLogo.addEventListener("pointermove", (event) => {
+                        if (reduceMotion.matches || event.pointerType === "touch") return;
+                        const box = heroLogo.getBoundingClientRect();
+                        const x = Math.min(100, Math.max(0, ((event.clientX - box.left) / box.width) * 100));
+                        const y = Math.min(100, Math.max(0, ((event.clientY - box.top) / box.height) * 100));
+                        heroLogo.style.setProperty("--px", x.toFixed(1) + "%");
+                        heroLogo.style.setProperty("--py", y.toFixed(1) + "%");
+                        heroLogo.style.setProperty("--tilt-x", ((50 - y) * 0.10).toFixed(2) + "deg");
+                        heroLogo.style.setProperty("--tilt-y", ((x - 50) * 0.12).toFixed(2) + "deg");
+                    });
+                    heroLogo.addEventListener("pointerleave", resetPointer);
+                    heroLogo.addEventListener("blur", resetPointer);
+                }
             }
 
             // Footer year

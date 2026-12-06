@@ -353,7 +353,30 @@ nav {
     position: relative;
     width: min(760px, 100%);
     margin: 0 auto;
+    cursor: pointer;
     animation: logo-pop 1.5s cubic-bezier(.2, .85, .25, 1) .32s both;
+}
+
+.logo-wrap:focus-visible {
+    outline: 1px solid rgba(200, 226, 255, .6);
+    outline-offset: 12px;
+    border-radius: 24px;
+}
+
+.logo-stage {
+    position: relative;
+    width: 100%;
+    transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(var(--lift, 0px)) scale(var(--press, 1));
+    transition: transform .35s cubic-bezier(.2, .85, .25, 1);
+}
+
+.logo-wrap:hover .logo-stage,
+.logo-wrap:focus-visible .logo-stage {
+    --lift: -3px;
+}
+
+.logo-wrap:active .logo-stage {
+    --press: .985;
 }
 
 .logo-wrap .herologo {
@@ -386,7 +409,13 @@ nav {
 .logo-glow {
     background: url("assets/logo-glow.webp") center / 100% 100% no-repeat;
     opacity: 0;
+    transition: filter .35s ease;
     animation: glow-in 3.4s ease-out .18s both, glow-breathe 7.5s ease-in-out 3.6s infinite;
+}
+
+.logo-wrap:hover .logo-glow,
+.logo-wrap:focus-visible .logo-glow {
+    filter: brightness(1.22);
 }
 
 /* Inner glass light: a corner sheen plus a cool core. */
@@ -396,13 +425,19 @@ nav {
             rgba(255, 255, 255, .60) 0%,
             rgba(255, 255, 255, .14) 24%,
             transparent 46%),
-        radial-gradient(70% 92% at 48% 26%,
+        radial-gradient(70% 92% at var(--px, 48%) var(--py, 26%),
             rgba(232, 244, 255, .95),
             rgba(150, 198, 255, .46) 55%,
             rgba(78, 128, 220, .12) 84%);
     opacity: 0;
+    transition: filter .35s ease;
     animation: lit-in 2.8s cubic-bezier(.24, .7, .2, 1) .16s both,
         lit-breathe 8s ease-in-out 3s infinite;
+}
+
+.logo-wrap:hover .logo-lit,
+.logo-wrap:focus-visible .logo-lit {
+    filter: brightness(1.3);
 }
 
 /* Two specular sweeps: a strong one on entry, a soft echo a moment later. */
@@ -1604,5 +1639,21 @@ html[dir="rtl"] .eyebrow {
     .logo-shine i {
         animation: none;
         opacity: 0;
+    }
+
+    .logo-stage {
+        transform: none !important;
+        transition: none !important;
+    }
+
+    .logo-glow,
+    .logo-lit {
+        transition: none;
+        filter: none;
+    }
+
+    .logo-wrap {
+        cursor: default;
+        animation: none !important;
     }
 }
