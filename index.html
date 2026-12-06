@@ -553,46 +553,37 @@
                 const container = d.getElementById("team-container");
                 if (!container) return;
 
-                const top = TEAM_TREE[0];
-                const bottom = TEAM_TREE[1];
-                const topRole = lang === "ar" ? top.roleAr : top.roleEn;
-                const bottomRole = lang === "ar" ? bottom.roleAr : bottom.roleEn;
+                const label = lang === "ar" ? "هيكل الفريق" : "Team structure";
 
                 const renderMember = (member, role) => {
                     const name = lang === "ar" ? member.nameAr : member.nameEn;
                     return '<article class="member">' +
                         '<img src="' + member.image + '" srcset="' + member.imageSrcSet + '" alt="' + name + '" loading="lazy" decoding="async">' +
-                        '<h3>' +
-                        '<span>' + name + '</span>' +
-                        '<small>' + role + '</small>' +
-                        '</h3>' +
+                        '<div class="member-body">' +
+                        '<h3>' + name + '</h3>' +
+                        '<p class="member-role">' + role + '</p>' +
+                        '</div>' +
                         '</article>';
                 };
 
+                const tiers = TEAM_TREE.map((tier, index) => {
+                    const role = lang === "ar" ? tier.roleAr : tier.roleEn;
+                    const branch = tier.members.length > 1;
+                    const nodes = tier.members.map((member) =>
+                        '<div class="tree-node">' + renderMember(member, role) + '</div>'
+                    ).join('');
+                    const link = index === 0 ? '' :
+                        '<div class="tree-link' + (TEAM_TREE[index - 1].members.length > 1 ? ' tree-link--branch' : '') + '" aria-hidden="true"></div>';
+
+                    return link +
+                        '<div class="tree-tier">' +
+                        '<p class="tree-caption"><span>' + role + '</span></p>' +
+                        '<div class="tree-row ' + (branch ? 'tree-row--branch' : 'tree-row--single') + '">' + nodes + '</div>' +
+                        '</div>';
+                }).join('');
+
                 container.innerHTML =
-                    '<div class="team-tree" aria-label="Team structure">' +
-                        '<section class="tree-level">' +
-                            '<p class="tree-role">' + topRole + '</p>' +
-                            '<div class="tree-branch">' +
-                                '<div class="tree-branch-top" aria-hidden="true"></div>' +
-                                '<div class="tree-members tree-members-top">' +
-                                    '<div class="tree-node">' + renderMember(top.members[0], topRole) + '</div>' +
-                                    '<div class="tree-node">' + renderMember(top.members[1], topRole) + '</div>' +
-                                '</div>' +
-                                '<div class="tree-branch-bottom" aria-hidden="true"></div>' +
-                            '</div>' +
-                        '</section>' +
-                        '<div class="tree-trunk" aria-hidden="true"><span></span></div>' +
-                        '<section class="tree-level">' +
-                            '<p class="tree-role">' + bottomRole + '</p>' +
-                            '<div class="tree-members">' +
-                                '<div class="tree-node tree-node-single">' +
-                                    '<span class="tree-stem tree-stem-top" aria-hidden="true"></span>' +
-                                    renderMember(bottom.members[0], bottomRole) +
-                                '</div>' +
-                            '</div>' +
-                        '</section>' +
-                    '</div>';
+                    '<div class="team-tree" role="group" aria-label="' + label + '">' + tiers + '</div>';
             }
 
             function syncUrl(lang) {
