@@ -43,6 +43,18 @@
                     imageSrcSet: "assets/team-ahmad-400.webp 400w, assets/team-ahmad-560.webp 560w"
                 }
             ]
+        },
+        {
+            roleEn: "AI Engineer",
+            roleAr: "مهندس ذكاء اصطناعي",
+            members: [
+                {
+                    nameEn: "Dyaa Abdullah",
+                    nameAr: "ضياء عبد الله",
+                    image: "assets/team-ai-dyaa.webp",
+                    imageSrcSet: "assets/team-ai-dyaa.webp 400w, assets/team-ai-dyaa.webp 560w"
+                }
+            ]
         }
     ];
 
