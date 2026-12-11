@@ -45,7 +45,7 @@
             ]
         },
         {
-            roleEn: "AI Engineer",
+            roleEn: "Head Of AI",
             roleAr: "مهندس ذكاء اصطناعي",
             members: [
                 {
